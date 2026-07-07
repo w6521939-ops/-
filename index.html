@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿蒙开发面试题集 - 王斌</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f5f7fa;
+    color: #2c3e50;
+    line-height: 1.8;
+    padding: 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a3c5e 0%, #2b6cb0 100%);
+    color: #fff;
+    padding: 32px 16px;
+    text-align: center;
+  }
+  .header h1 { font-size: 22px; margin-bottom: 6px; }
+  .header p { font-size: 13px; opacity: 0.85; }
+  .container { max-width: 860px; margin: 0 auto; padding: 16px 12px 48px; }
+  .toc {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .toc h2 { font-size: 15px; color: #1a3c5e; margin-bottom: 10px; }
+  .toc ul { list-style: none; }
+  .toc li { padding: 8px 0; }
+  .toc a {
+    color: #2b6cb0;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    padding: 4px 0;
+  }
+  .toc a:active { opacity: 0.6; }
+  .section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .section-title {
+    font-size: 18px;
+    color: #1a3c5e;
+    border-left: 4px solid #2b6cb0;
+    padding-left: 10px;
+    margin-bottom: 16px;
+  }
+  .qa {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .qa:last-child { border-bottom: none; }
+  .question {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a3c5e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.6;
+  }
+  .question::before {
+    content: "Q";
+    flex-shrink: 0;
+    background: #2b6cb0;
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .answer {
+    font-size: 14px;
+    color: #444;
+    padding-left: 28px;
+    line-height: 1.85;
+  }
+  .answer strong { color: #1a3c5e; }
+  .answer ul { margin: 6px 0 6px 20px; }
+  .answer li { margin: 4px 0; }
+  .answer code {
+    background: #f0f4f8;
+    color: #c0392b;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: "Consolas", "Courier New", monospace;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 400;
+  }
+  .tag-hot { background: #fee; color: #c0392b; }
+  .tag-project { background: #e8f5e9; color: #2e7d32; }
+  .tag-behavior { background: #fff3e0; color: #e65100; }
+  .tip {
+    background: #f0f7ff;
+    border-left: 3px solid #2b6cb0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: #555;
+  }
+  @media (max-width: 480px) {
+    .header { padding: 24px 12px; }
+    .header h1 { font-size: 19px; }
+    .header p { font-size: 12px; }
+    .container { padding: 12px 8px 40px; }
+    .section { padding: 16px 12px; margin-bottom: 12px; border-radius: 8px; }
+    .section-title { font-size: 16px; }
+    .question { font-size: 14px; gap: 6px; }
+    .question::before { width: 18px; height: 18px; font-size: 10px; }
+    .answer { font-size: 13px; padding-left: 24px; line-height: 1.8; }
+    .answer code { font-size: 12px; }
+    .answer ul { margin-left: 14px; }
+    .answer li { margin: 3px 0; }
+    .tip { font-size: 12px; padding: 8px 10px; }
+    .tag { font-size: 11px; padding: 1px 6px; }
+  }
+  @media print {
+    .header { -webkit-print-color-adjust: exact; }
+    .section { break-inside: avoid; }
+    .qa { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>鸿蒙开发面试题集</h1>
+  <p>王斌 | 安卓/鸿蒙开发工程师 | 2026社招备用</p>
+</div>
+
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc">
+  <h2>目录</h2>
+  <ul>
+    <li><a href="#part1">一、鸿蒙基础（ArkTS / ArkUI / Stage 模型）</a></li>
+    <li><a href="#part2">二、状态管理与数据同步</a></li>
+    <li><a href="#part3">三、项目深度追问（结合简历）</a></li>
+    <li><a href="#part4">四、跨端与架构设计</a></li>
+    <li><a href="#part5">五、HR / 行为面试</a></li>
+  </ul>
+</div>
+
+<!-- Part 1 -->
+<div class="section" id="part1">
+  <div class="section-title">一、鸿蒙基础（ArkTS / ArkUI / Stage 模型）</div>
+
+  <div class="qa">
+    <div class="question">请简述 HarmonyOS 的核心特性，以及 HarmonyOS NEXT 与旧版本的区别<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <p><strong>核心特性：</strong>分布式架构（分布式软总线、分布式数据管理、分布式任务调度）实现多设备无缝协同；声明式 UI 开发（ArkTS）；一次开发多端部署；基于微内核的安全可信体系。</p>
+      <p><strong>NEXT 与旧版区别：</strong></p>
+      <ul>
+        <li>移除 Android 兼容层，纯原生开发，性能大幅提升</li>
+        <li>优先使用 ArkTS V2，强化状态管理与深层观测能力</li>
+        <li>新增 ArkUI 组件库、@Computed 计算属性等特性</li>
+        <li>工具链依赖 DevEco Studio 4.1+，支持 AI 辅助开发</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">ArkTS 是什么？和 TypeScript / JavaScript 的关系<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <p>ArkTS 是鸿蒙生态的主力开发语言，基于 TypeScript 扩展而来，是声明式 UI 开发的核心。</p>
+      <ul>
+        <li><strong>JavaScript：</strong>基础脚本语言，弱类型，无静态检查</li>
+        <li><strong>TypeScript：</strong>JS 的超集，增加静态类型检查、接口、泛型</li>
+        <li><strong>ArkTS：</strong>TS 的再扩展，新增鸿蒙专属装饰器（@Local/@Param/@Event/@Computed）、UI 组件、分布式能力 API，专门适配鸿蒙原生开发，无法直接在非鸿蒙环境运行</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">ArkTS V1 与 V2 的核心区别<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>状态管理：</strong>V1 仅支持复杂对象第一层属性观测；V2 支持深层属性观测</li>
+        <li><strong>装饰器：</strong>V1 用 @State/@Prop/@Link/@Watch；V2 替换为 @Local/@Param/@Event/@Monitor，新增 @Computed</li>
+        <li><strong>复杂对象：</strong>V1 无需额外配置仅观测第一层；V2 需 @ObservedV2 + @Trace 组合实现深层观测</li>
+        <li><strong>性能：</strong>V2 减少冗余更新，计算属性可缓存结果，性能更优</li>
+        <li><strong>兼容性：</strong>V2 仅支持 API 10+（HarmonyOS NEXT）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">Stage 模型是什么？和 FA 模型有什么区别<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <p>Stage 模型是 HarmonyOS 从 API 9 开始推荐的应用开发模型，是当前主流开发模型。</p>
+      <ul>
+        <li><strong>FA 模型（旧）：</strong>以 Ability 为核心，分为 Page Ability、Service Ability、Data Ability，面向单个组件</li>
+        <li><strong>Stage 模型（新）：</strong>以 UIAbility + AbilityStage 为核心，UIAbility 负责界面展示，ExtensionAbility 负责后台服务</li>
+        <li>Stage 模型支持多 Ability、多窗口、更好的分布式能力、更清晰的生命周期管理</li>
+        <li>Stage 模型使用 module.json5 配置（FA 模型用 config.json）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">UIAbility 的生命周期回调有哪些？各自的作用<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><code>onCreate</code>：Ability 创建时调用，用于初始化数据</li>
+        <li><code>onWindowStageCreate</code>：窗口创建时调用，在这里 loadContent 加载页面</li>
+        <li><code>onForeground</code>：进入前台时调用，恢复 UI 交互</li>
+        <li><code>onBackground</code>：进入后台时调用，可释放部分资源</li>
+        <li><code>onWindowStageDestroy</code>：窗口销毁时调用</li>
+        <li><code>onDestroy</code>：Ability 销毁时调用，释放所有资源</li>
+      </ul>
+      <div class="tip">面试加分：onWindowStageCreate 中通过 windowStage.loadContent('pages/Index') 加载入口页面；onForeground 和 onBackground 之间会多次切换，适合做资源管理。</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">HAP / HAR / HSP 三种包类型的区别和使用场景<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>HAP（Harmony Ability Package）：</strong>应用安装包，entry 类型 HAP 是应用主包，feature 类型 HAP 是动态特性包。每个应用至少有一个 entry HAP</li>
+        <li><strong>HAR（Harmony Archive）：</strong>静态共享包，编译时合入 HAP 中，不能独立安装。适合封装公共组件、工具类。我封装的 watermark-camera 就是 HAR</li>
+        <li><strong>HSP（Harmony Shared Package）：</strong>动态共享包，可独立编译，运行时动态加载。适合大型应用拆分、按需加载</li>
+      </ul>
+      <div class="tip">结合简历说：时间轨迹项目用了 entry + HAR(watermark-camera) + HSP 三模块分层架构，HAR 封装相机+水印+定位能力，HSP 存放可动态加载的页面。</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">DevEco Studio 中 hvigor 构建工具的作用？和 Gradle 有什么区别</div>
+    <div class="answer">
+      <p>hvigor 是鸿蒙官方构建工具，基于 TypeScript 开发，用于构建 HarmonyOS 应用。</p>
+      <ul>
+        <li>配置文件是 build-profile.json5 和 hvigorfile.ts（Gradle 是 build.gradle）</li>
+        <li>支持多模块构建（entry / HAR / HSP）</li>
+        <li>支持自定义构建任务（Task），可通过 hvigorfile.ts 编写构建逻辑</li>
+        <li>与 DevEco Studio 深度集成，支持一键编译、签名、打包、安装</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">Navigation 路由和 router 路由的区别？什么时候用哪个<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>router（@ohos.router）：</strong>传统路由，基于页面栈管理，pushUrl/replaceUrl/back。适合简单页面跳转</li>
+        <li><strong>Navigation（ArkUI 组件）：</strong>声明式路由，基于组件容器管理，支持 NavPathStack 路由栈。适合复杂导航场景（如 Tab + 嵌套导航、左右分栏）</li>
+        <li>Navigation 支持转场动画自定义、路由拦截、懒加载，是 HarmonyOS NEXT 推荐方案</li>
+        <li>router 在新版中仍可用，但官方推荐迁移到 Navigation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">ArkUI 常用的布局组件有哪些？适用场景</div>
+    <div class="answer">
+      <ul>
+        <li><strong>Column：</strong>纵向线性布局，页面整体垂直排列</li>
+        <li><strong>Row：</strong>横向线性布局，一行内组件排列</li>
+        <li><strong>Flex：</strong>弹性布局，支持伸缩对齐，自适应屏幕</li>
+        <li><strong>RelativeContainer：</strong>相对布局，组件基于其他组件位置定位，适合复杂 UI</li>
+        <li><strong>Grid / GridItem：</strong>网格布局，适合卡片列表、相册</li>
+        <li><strong>List / ListItem：</strong>列表布局，适合长列表，配合 LazyForEach 懒加载</li>
+        <li><strong>Swiper：</strong>轮播组件，适合 Banner、引导页</li>
+        <li><strong>Tabs / TabContent：</strong>标签页，适合底部导航、分类切换</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Part 2 -->
+<div class="section" id="part2">
+  <div class="section-title">二、状态管理与数据同步</div>
+
+  <div class="qa">
+    <div class="question">@Local、@Param、@Event 三个装饰器的区别和使用场景<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>@Local：</strong>组件内部状态，不对外暴露，禁止外部初始化。修改后触发当前组件 UI 刷新</li>
+        <li><strong>@Param：</strong>父子组件单向传参，父→子。简单类型只读，复杂类型可改内部属性但不同步父组件</li>
+        <li><strong>@Event：</strong>子→父回调，实现双向同步。子组件通过 @Event 触发回调，父组件接收后修改状态</li>
+      </ul>
+      <div class="tip">典型场景：父组件 @Param 传 count 给子组件，子组件 @Event 回调修改后的值给父组件，实现双向同步。替代 V1 的 @Link。</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">@Computed 计算属性的作用？和普通方法的区别<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <p>@Computed 是 ArkTS V2 新增装饰器，修饰 getter 方法，依赖状态变化时自动重新计算，且缓存结果。</p>
+      <ul>
+        <li><strong>缓存：</strong>@Computed 有缓存，仅依赖状态变化时重新计算；普通方法每次调用都执行</li>
+        <li><strong>触发：</strong>@Computed 自动触发；普通方法需手动调用</li>
+        <li><strong>性能：</strong>频繁调用时 @Computed 性能更优，适合复杂计算场景</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">如何实现复杂对象的深层属性观测<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <p>使用 <code>@ObservedV2</code>（类装饰器）+ <code>@Trace</code>（属性装饰器）组合：</p>
+      <ul>
+        <li>@ObservedV2 标记类为"可观测类"</li>
+        <li>@Trace 标记需要观测的属性，属性变化时触发 UI 刷新</li>
+        <li>组件中用 @Local 声明该类实例，即可观测深层属性变化</li>
+      </ul>
+      <div class="tip">V1 中 @Observed + @ObjectLink 只能观测第一层；V2 的 @ObservedV2 + @Trace 可以观测任意层级。</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">@StorageProp 和 AppStorage 的区别？如何实现跨页面状态同步<span class="tag tag-project">结合简历</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>AppStorage：</strong>应用级全局状态存储，通过 AppStorage.set/get 读写。所有页面共享</li>
+        <li><strong>@StorageProp：</strong>单向同步，将 AppStorage 的数据同步到组件，组件内只读</li>
+        <li><strong>@StorageLink：</strong>双向同步，组件和 AppStorage 双向绑定</li>
+      </ul>
+      <p><strong>钱途宝项目中的实践：</strong>用 <code>txnVersion</code> 版本号驱动全局刷新——任何写操作后更新 txnVersion，5 个页面通过 <code>@StorageProp('txnVersion') @Watch('refresh')</code> 自动刷新，避免各页面手动同步。</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">Preferences 和 relationalStore 的区别？分别什么场景用<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>Preferences（@ohos.data.preferences）：</strong>轻量级 KV 存储，适合少量数据（配置项、用户偏好、简单状态）。异步 API，数据缓存在内存中</li>
+        <li><strong>relationalStore：</strong>关系型数据库，基于 SQLite，适合大量结构化数据（聊天记录、业务数据）。支持 SQL 查询、事务</li>
+      </ul>
+      <div class="tip">结合简历：时间轨迹项目同时用了两个——Preferences 存用户设置/水印模板，relationalStore 存照片记录/工作记录。</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">PersistentStorage 和 Preferences 有什么区别</div>
+    <div class="answer">
+      <ul>
+        <li><strong>Preferences：</strong>手动 API 读写，需要自己管理数据 put/get</li>
+        <li><strong>PersistentStorage：</strong>自动持久化，将 AppStorage 中的数据自动写入磁盘。用 PersistProp 声明后，AppStorage 中对应 key 的变化会自动持久化</li>
+        <li>PersistentStorage 更适合"状态即持久化"场景，代码更简洁</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">@Watch 和 @Monitor 的区别</div>
+    <div class="answer">
+      <ul>
+        <li><strong>@Watch（V1）：</strong>监听状态变量变化，回调函数接收变量名但不接收新旧值</li>
+        <li><strong>@Monitor（V2）：</strong>监听状态变量变化，回调函数接收路径和新旧值，支持深层路径监听（如 'user.name'）</li>
+        <li>@Monitor 更精确，支持深层属性路径，是 V2 推荐方案</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Part 3 -->
+<div class="section" id="part3">
+  <div class="section-title">三、项目深度追问（结合简历）</div>
+
+  <div class="qa">
+    <div class="question">时间轨迹：watermark-camera HAR 具体封装了哪些能力？为什么做成 HAR 而不是 HSP<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <p><strong>封装能力：</strong>相机预览、拍照录像、水印烧录（实时叠加时间/地点/天气）、定位地址获取、权限管理（6 项敏感权限）、断点适配。</p>
+      <p><strong>为什么做 HAR：</strong></p>
+      <ul>
+        <li>HAR 是静态共享包，编译时合入，调用直接、性能好</li>
+        <li>水印相机能力是核心功能，每次启动都要用，不需要动态加载</li>
+        <li>HAR 适合"公共能力库"定位，发布到三方库中心仓方便其他项目复用</li>
+        <li>HSP 适合按需加载的场景，这里不需要</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">时间轨迹：6 项敏感权限是怎么管理的？用户拒绝授权后怎么处理<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <p><strong>6 项权限：</strong>相机、麦克风、精确定位、模糊定位、相册写入、生物识别（加速度传感器）。</p>
+      <p><strong>管理方案：</strong></p>
+      <ul>
+        <li>权限按需申请：进入拍摄页才申请相机权限，需要定位水印才申请定位权限</li>
+        <li>使用 <code>@ohos.abilityAccessCtrl</code> 检查权限状态，已授权直接使用</li>
+        <li>未授权时调 <code>requestPermissionsFromUser</code> 弹窗申请</li>
+        <li>用户拒绝后：显示权限说明页面，引导用户去设置手动开启</li>
+        <li>权限申请时机在 EntryAbility.onWindowStageCreate 或页面 aboutToAppear 中处理</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">时间轨迹：AccountService 的 openId 数据隔离是怎么实现的<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>用户登录后获取 openId 作为唯一标识</li>
+        <li>Preferences / relationalStore 中的数据 key 都带上 openId 前缀，实现数据隔离</li>
+        <li>沙盒保存：每个用户的数据存储在独立沙盒路径下</li>
+        <li>切换账号时清空当前页面状态，重新加载该用户的数据</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">山野行迹：为什么选择 NestJS 做后端？和 Express 有什么区别<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>NestJS 是企业级框架，自带模块化架构（modules/providers/controllers），适合中大型项目</li>
+        <li>Express 更轻量，适合小项目，但没有标准架构，需要自己组织代码结构</li>
+        <li>NestJS 内置依赖注入（DI）、管道、守卫、拦截器，开发体验更好</li>
+        <li>山野行迹后端拆分了 11 个模块（auth/tracks/maps/weather 等），NestJS 的模块化天然适合这种拆分</li>
+        <li>搭配 Prisma ORM 做数据库操作，类型安全 + 自动生成类型</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">山野行迹：腾讯地图离线能力是怎么集成的<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>引入 <code>@tencentmap/base</code> 和 <code>@tencentmap/map</code> 两个 SDK</li>
+        <li>离线场景：预下载地图瓦片到本地，无网络时使用本地瓦片渲染</li>
+        <li>轨迹记录用 geoLocationManager 持续获取 GPS 坐标，绘制到地图上</li>
+        <li>户外无信号场景下，轨迹数据先存本地（relationalStore），有网络后再同步到后端</li>
+        <li>110+ 张路线 SVG 作为地图覆盖物，展示推荐路线</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">拼豆乐坊：Flutter 怎么跑在鸿蒙上？flutter_ohos 的原理是什么<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <p>flutter_ohos 是社区定制的 Flutter 鸿蒙引擎分支，原理：</p>
+      <ul>
+        <li>Flutter 引擎层适配 OpenHarmony 平台，将 Flutter 的渲染层对接鸿蒙的渲染管线</li>
+        <li>鸿蒙侧编写 EntryAbility 继承 FlutterAbility，在 Index 页面用 FlutterPage 承载 Flutter 视图</li>
+        <li>FlutterEngine 负责初始化 Flutter 引擎，GeneratedPluginRegistrant 注册原生插件</li>
+        <li>鸿蒙返回键通过 <code>eventHub.emit('EVENT_BACK_PRESS')</code> 传递给 Flutter 侧处理</li>
+        <li>构建命令：<code>flutter build hap --debug --target-platform ohos-x64</code>，产出签名 HAP</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">拼豆乐坊：自研的设计还原 diff 工具是什么？怎么用的<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>PowerShell + .NET GDI+ 编写的像素级比对工具</li>
+        <li>输入设计稿图片 + 模拟器截图，输出降采样热力图、左右对比图、Markdown 指标报告</li>
+        <li>指标：RMSE（均方根误差）、mismatch_rate（不匹配率）</li>
+        <li>分区域报告：status（状态栏）/ header / content / nav 四区独立计算 RMSE</li>
+        <li>双门槛：strict（RMSE≤0.02 且 mismatch≤2%）、practical（RMSE≤0.08 且 mismatch≤18%）</li>
+        <li>三页 practical passed（RMSE≈0.025），主体内容区 mismatch 接近 0%</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">小艺智能体：LLM 对话流是怎么封装的？多轮会话上下文怎么管理<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>对话流拆分为四个模块：对话引擎、上下文管理、消息渲染、工具链接口</li>
+        <li>上下文管理：维护消息历史列表，每次请求带上历史消息实现多轮会话</li>
+        <li>消息渲染：区分 user/assistant/system 三种消息类型，支持流式输出渲染</li>
+        <li>状态同步：用 @StorageProp + @Watch 驱动，对话状态变化自动刷新 UI</li>
+        <li>提示词模板：不同场景对应不同 system prompt，通过模板配置切换</li>
+        <li>封装为可复用组件库，新业务接入只需配置 prompt 和接口地址</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">钱途宝：版本号驱动全局刷新的原理是什么<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>核心思路：用 AppStorage 中的 txnVersion 作为全局版本号</li>
+        <li>任何写操作（新增/修改/删除记账记录）后，txnVersion++</li>
+        <li>5 个页面（首页/明细/统计/资产/我的）都用 <code>@StorageProp('txnVersion') @Watch('refresh')</code></li>
+        <li>txnVersion 变化时，@Watch 自动触发各页面的 refresh 方法重新加载数据</li>
+        <li>优势：避免页面间手动通知、避免 EventBus 等额外依赖，代码简洁</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">粽情端午：384 种香囊组合的实时预览是怎么实现的<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>组合维度：4 样式 × 4 挂坠 × 4 穗线 × 6 颜色 = 384 种</li>
+        <li>每个维度用 @Local 状态管理，用户切换时更新对应状态</li>
+        <li>预览区用 ArkUI 的 Image/Shape 组件组合渲染，根据当前状态实时切换图层</li>
+        <li>用 @Watch 监听任一维度变化，触发预览重绘</li>
+        <li>保存作品时将当前 4 个维度参数序列化存入 Preferences</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你做了 20+ 个鸿蒙项目，这些项目之间有复用吗？怎么做的<span class="tag tag-project">简历项目</span></div>
+    <div class="answer">
+      <ul>
+        <li>大量项目采用统一的"刷题宝"架构：entry + HAR(题库模板) + HSP(动态页面)</li>
+        <li>题库模板 HAR 封装了题目展示、答题交互、错题本、进度统计等通用能力</li>
+        <li>不同考试类应用（雅思/消防/法考/教资等）只需替换题库数据，复用同一套 UI 和逻辑</li>
+        <li>watermark-camera HAR 也是跨项目复用的典型，从时间轨迹项目抽取后发布到中心仓</li>
+        <li>公共能力（网络请求、持久化、权限管理）也封装成通用工具类跨项目使用</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Part 4 -->
+<div class="section" id="part4">
+  <div class="section-title">四、跨端与架构设计</div>
+
+  <div class="qa">
+    <div class="question">Flutter 鸿蒙适配和 React Native 鸿蒙适配有什么区别<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>Flutter 鸿蒙（flutter_ohos）：</strong>自定义 Flutter 引擎分支，直接对接鸿蒙渲染管线。EntryAbility 继承 FlutterAbility，用 FlutterPage 承载。性能接近原生</li>
+        <li><strong>RN 鸿蒙（@react-native-oh）：</strong>通过 Turbo Module 桥接鸿蒙原生 API。JS 线程和原生线程通信，性能略低于 Flutter</li>
+        <li>Flutter 自绘渲染，一致性高；RN 用原生组件，平台差异需要处理</li>
+        <li>我都做过：拼豆乐坊用 flutter_ohos，拼豆乐坊早期版本用 @react-native-oh + Turbo Module</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">HarmonyOS 应用如何做多设备适配（手机/平板/手表）<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>配置层：</strong>module.json5 中 deviceTypes 声明支持的设备类型</li>
+        <li><strong>布局层：</strong>用 GridRow/GridCol 响应式布局，断点适配不同屏幕宽度</li>
+        <li><strong>资源层：</strong>resources 目录下按设备类型区分（base/phone/tablet/wearable）</li>
+        <li><strong>组件层：</strong>用 @media 查询或 onAreaChange 回调动态调整 UI</li>
+        <li>知行 AI 项目适配了 phone/tablet/wearable 三端，手表端精简了布局和交互</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">鸿蒙应用性能优化有哪些手段<span class="tag tag-hot">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>状态优化：</strong>V2 用 @Computed 缓存计算结果，@Trace 精准标记观测属性，减少冗余刷新</li>
+        <li><strong>列表优化：</strong>LazyForEach 懒加载，仅渲染可见项；缓存量适当</li>
+        <li><strong>布局优化：</strong>避免超过 3 层嵌套，优先用 Flex 替代多层线性布局</li>
+        <li><strong>资源优化：</strong>图片压缩、按需加载、清理无用资源减小包体积</li>
+        <li><strong>启动优化：</strong>简化启动初始化，非必要操作延迟到启动后执行</li>
+        <li><strong>持久化优化：</strong>Preferences 存少量数据，relationalStore 存大量数据，避免阻塞 UI 线程</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">鸿蒙中如何处理网络请求？http 和 rcp 模块的区别<span class="tag tag-project">结合简历</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>@ohos.net.http：</strong>基础 HTTP 请求模块，支持 GET/POST，需手动管理请求头、超时、响应解析</li>
+        <li><strong>@kit.RemoteCommunicationKit（rcp）：</strong>增强版 HTTP 客户端，支持请求拦截器、自动 JSON 解析、连接池复用、更简洁的 API</li>
+        <li>rcp 是 HarmonyOS NEXT 推荐方案，功能更强大</li>
+        <li>时间轨迹项目中两个都用了：简单接口用 http，复杂场景（需要拦截器/统一错误处理）用 rcp</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">CameraKit 相机开发的核心流程是什么<span class="tag tag-project">结合简历</span></div>
+    <div class="answer">
+      <ul>
+        <li>创建 CameraKit 实例，获取 CameraManager</li>
+        <li>通过 getSupportedCameras 获取相机列表（广角/主摄等）</li>
+        <li>通过 getSupportedOutputCapability 获取支持的输出能力（预览/拍照/录像）</li>
+        <li>创建 CameraInput（输入）、PreviewOutput（预览）、PhotoOutput（拍照）或 VideoOutput（录像）</li>
+        <li>创建 CaptureSession，将 input 和 output 加入 session，开始会话</li>
+        <li>拍照通过 PhotoOutput 的 capture 方法触发，回调中拿到照片数据</li>
+        <li>水印叠加：在拍照回调中拿到图片 buffer，用 Canvas/Image 绘制水印后保存</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">Electron 应用中主进程和渲染进程的通信机制是什么<span class="tag tag-project">结合简历</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>ipcMain / ipcRenderer：</strong>主进程监听 ipcMain.on，渲染进程通过 ipcRenderer.send 发送消息</li>
+        <li><strong>contextBridge：</strong>在 preload 脚本中通过 contextBridge.exposeInMainWorld 暴露安全 API 给渲染进程</li>
+        <li><strong>invoke/handle：</strong>双向通信，渲染进程 ipcRenderer.invoke 返回 Promise，主进程 ipcMain.handle 处理</li>
+        <li>苏苏Claw 项目中：渲染进程（React）通过 ipcRenderer 调用主进程的文件系统、子进程、Gateway 管理等能力</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">Turbo Module 是什么？在 RN 鸿蒙中怎么用的<span class="tag tag-project">结合简历</span></div>
+    <div class="answer">
+      <ul>
+        <li>Turbo Module 是 React Native 新架构（Fabric）的原生模块系统，替代旧的 NativeModule</li>
+        <li>通过 CodeGen 工具从 TS Spec 文件生成原生接口代码</li>
+        <li>鸿蒙端用 ArkTS 实现 Turbo Module 接口，调用鸿蒙原生 API（如 Preferences 存储）</li>
+        <li>拼豆乐坊中：question-progress-storage Turbo Module 封装了学习进度的鸿蒙原生存储，JS 侧调用即可持久化</li>
+        <li>v2 规范支持同步调用，性能优于 v1 的异步 bridge</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Part 5 -->
+<div class="section" id="part5">
+  <div class="section-title">五、HR / 行为面试</div>
+
+  <div class="qa">
+    <div class="question">请做一个自我介绍（1-2 分钟）<span class="tag tag-behavior">必背</span></div>
+    <div class="answer">
+      <p>面试官好，我叫王斌，22 岁，应聘安卓/鸿蒙开发工程师岗位。</p>
+      <p>我有 1 年多的鸿蒙原生开发经验，基于 ArkTS/ArkUI 独立完成了 20 多款 HarmonyOS 应用，覆盖工具类、教育类、生活服务和文化主题等多个品类。</p>
+      <p>我精通鸿蒙 Stage 模型工程架构，熟练掌握 entry + HAR + HSP 三模块分层设计，封装过 watermark-camera 共享库并发布到三方库中心仓。工作经历涵盖鸿蒙原生开发、Flutter 鸿蒙跨端适配、React Native 鸿蒙适配、Electron 桌面端和 AI 智能体开发。</p>
+      <p>代表性项目包括：时间轨迹水印相机（20+ 页面，6 项权限精细管理）、山野行迹全栈应用（HarmonyOS + NestJS + Vue3 三端）、拼豆乐坊（Flutter + flutter_ohos 七端跨端）。</p>
+      <p>我对鸿蒙生态有很高的热情，希望能加入贵公司，在鸿蒙方向持续深耕。谢谢！</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">为什么选择做鸿蒙开发<span class="tag tag-behavior">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li>鸿蒙是国产操作系统的核心方向，2026 年大厂 AI 岗和鸿蒙岗需求爆发，市场前景好</li>
+        <li>我已经独立完成 20+ 个鸿蒙项目，积累了丰富的实战经验，技术上已经入门并有深度</li>
+        <li>鸿蒙生态还在快速成长期，早期入局者有先发优势，技术壁垒会越来越值钱</li>
+        <li>我个人对新技术有强烈兴趣，从 ArkTS V1 到 V2、从 Stage 模型到 flutter_ohos 都在持续跟进</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你的项目周期都比较短（2-3 个月），能讲讲原因吗<span class="tag tag-behavior">高频</span></div>
+    <div class="answer">
+      <p>这些项目虽然周期短，但技术栈是连贯的（都是鸿蒙 ArkTS），是同一阶段的不同业务需求。</p>
+      <ul>
+        <li>小艺智能体和苏苏Claw 是 AI 方向的项目，2024 下半年做的</li>
+        <li>时间轨迹和山野行迹是 2025 上半年的鸿蒙项目，技术深度递进</li>
+        <li>拼豆乐坊是跨端鸿蒙方向的延伸</li>
+        <li>每个项目虽然 2-3 个月，但因为是同一技术栈积累，深度是够的。比如时间轨迹我封装了 HAR 发布到中心仓，山野行迹做了全栈三端，这些都不是浅尝辄止</li>
+      </ul>
+      <div class="tip">核心话术：项目周期短是因为业务需求明确、开发效率高，不是浅尝辄止。我在每个项目都有可量化的产出（HAR 发布、20+ 页面、11 个后端模块等）。</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你做过的最有挑战的项目是什么？怎么解决的<span class="tag tag-behavior">高频</span></div>
+    <div class="answer">
+      <p>最有挑战的是山野行迹，因为它是全栈三端项目（HarmonyOS + NestJS + Vue3），我一个人要搞定前端、后端和管理后台。</p>
+      <ul>
+        <li><strong>挑战 1：腾讯地图离线能力集成</strong>——户外无网络场景下需要离线地图。解决：预下载瓦片到本地，无网络时用本地瓦片渲染，轨迹数据先存本地再同步</li>
+        <li><strong>挑战 2：后端 11 个模块的架构设计</strong>——解决：NestJS 模块化拆分，每个模块独立 controller/service/dto，用 Prisma ORM 统一数据层</li>
+        <li><strong>挑战 3：110+ 张路线 SVG 的管理</strong>——解决：用 AI 图片生成脚本（火山方舟 API）批量生成，统一命名规范管理</li>
+        <li><strong>收获：</strong>这个项目让我具备了全栈架构思维，不只是写前端页面，还能从整体系统角度设计方案</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你的职业规划是什么<span class="tag tag-behavior">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li><strong>短期（1-2 年）：</strong>在鸿蒙开发方向深耕，深入掌握 ArkTS V2、性能优化、分布式能力，成为团队鸿蒙技术骨干</li>
+        <li><strong>中期（3-5 年）：</strong>往鸿蒙架构师方向发展，主导大型鸿蒙应用的架构设计，带团队做技术选型</li>
+        <li><strong>长期：</strong>关注鸿蒙生态的跨端融合（手机/车机/IoT），成为鸿蒙生态专家</li>
+        <li>同时保持对 AI + 鸿蒙结合方向的关注，这是未来的趋势</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你为什么离开上一家公司<span class="tag tag-behavior">高频</span></div>
+    <div class="answer">
+      <p>回答要点（根据实际情况调整）：</p>
+      <ul>
+        <li>上家公司业务方向调整，鸿蒙相关项目减少，我希望继续在鸿蒙方向深耕</li>
+        <li>我希望加入更大的团队，参与更高复杂度的鸿蒙项目，提升技术深度</li>
+        <li>不要说前公司坏话，聚焦"追求更好发展"的正向表达</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你的期望薪资是多少<span class="tag tag-behavior">高频</span></div>
+    <div class="answer">
+      <ul>
+        <li>西安鸿蒙开发 1-3 年经验，市场薪资范围大约 10K-18K（根据搜索结果，华为外包 1.5-3 万，软通动力/诚迈等在 10K-20K）</li>
+        <li>回答话术："我了解到西安鸿蒙开发岗位的市场薪资在 XX-XX 范围，结合我的项目经验（20+ 鸿蒙应用、HAR 发布、全栈能力），我的期望是 XX K。当然我也看重平台和发展空间，薪资可以面谈。"</li>
+        <li>建议报一个比底线高 15-20% 的数，留谈判空间</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="question">你还有什么想问我的<span class="tag tag-behavior">必问</span></div>
+    <div class="answer">
+      <p>建议问 2-3 个问题，展示你对岗位的重视：</p>
+      <ul>
+        <li>团队目前鸿蒙项目的主要方向是什么？（工具类/系统级应用/还是业务应用）</li>
+        <li>团队的技术栈是纯鸿蒙原生，还是涉及跨端（Flutter/RN 鸿蒙适配）？</li>
+        <li>团队规模多大？入职后会有 mentor 带还是独立负责？</li>
+        <li>公司对鸿蒙开发者认证（HarmonyOS 应用开发者高级认证）有要求或支持吗？</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+</body>
+</html>
